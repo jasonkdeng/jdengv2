@@ -9,9 +9,9 @@ export default function Home() {
   // ];
 
   const nowItems = [
-    "Learning @ Watonomous",
-    "Working in Markham!",
-    "Learning how to grow as a person.",
+    "Catching up with friends and family.",
+    "Relaxing on Winter Break.",
+    "3D printing a lot!",
   ];
 
   return (
@@ -23,12 +23,6 @@ export default function Home() {
             name="Ford"
             logoSrc="/ford.png"
             url="https://www.ford.ca/"
-          />
-          <InlineLinkItem
-            prefix="Research @"
-            name="Vision and Image Processing Group"
-            logoSrc="/viplab.png"
-            url="https://vip.uwaterloo.ca/"
           />
           <InlineLinkItem
             prefix="Research @"
@@ -77,6 +71,12 @@ export default function Home() {
 
       <Section label="Previously">
         <ul className="space-y-1 text-xs">
+          <InlineLinkItem
+            prefix="Research @"
+            name="Vision and Image Processing Group"
+            logoSrc="/viplab.png"
+            url="https://vip.uwaterloo.ca/"
+          />
           <InlineLinkItem
             prefix="SDE @"
             name="Marketing Kitchen"
