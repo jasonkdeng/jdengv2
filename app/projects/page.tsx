@@ -30,6 +30,15 @@ const shimmerDataUrl = `data:image/svg+xml;base64,${Buffer.from(SHIMMER_SVG).toS
 
 const projects: ProjectCard[] = [
   {
+    title: "Macro6",
+    href: "/projects/macro6",
+    description: "A six-key USB macropad for trading shortcuts and order entry.",
+    imageSrc: "/macropad/Macro6-Exploded-HD.png",
+    imageAlt: "Exploded view of the Macro6 keys, knob, display, PCB and enclosure",
+    imageAspectRatio: "6 / 5",
+    videoSrc: "/macropad/Macro6-Loop.mp4",
+  },
+  {
     title: "Edex",
     description: "A platform for filesystem-native retrieval for agents.",
     year: "2026",
@@ -83,15 +92,6 @@ const projects: ProjectCard[] = [
     imageSrc: "/buck-converter.png",
     imageAlt: "Top view of the buck converter board",
     imageAspectRatio: "1069 / 610",
-  },
-  {
-    title: "Macro6 Trading Macropad PCB",
-    href: "/projects/macro6",
-    description: "A six-key USB macropad for trading shortcuts and order entry.",
-    imageSrc: "/macropad/Macro6-Exploded-HD.png",
-    imageAlt: "Exploded view of the Macro6 keys, knob, display, PCB and enclosure",
-    imageAspectRatio: "6 / 5",
-    videoSrc: "/macropad/Macro6-Loop.mp4",
   },
 ];
 
