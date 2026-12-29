@@ -1,5 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
+import { PreviewLink } from "./preview-link";
 
 type ProjectCard = {
   title: string;
@@ -8,6 +9,7 @@ type ProjectCard = {
   imageSrc: string;
   imageAlt: string;
   imageAspectRatio?: string;
+  videoSrc?: string;
   href?: string;
 };
 
@@ -86,9 +88,10 @@ const projects: ProjectCard[] = [
     title: "Macro6 Trading Macropad PCB",
     href: "/projects/macro6",
     description: "A six-key USB macropad for trading shortcuts and order entry.",
-    imageSrc: "/macro6.png",
-    imageAlt: "Macro6 PCB with six switch footprints, a rotary encoder and an arm switch",
-    imageAspectRatio: "2000 / 1140",
+    imageSrc: "/macropad/Macro6-Exploded-HD.png",
+    imageAlt: "Exploded view of the Macro6 keys, knob, display, PCB and enclosure",
+    imageAspectRatio: "6 / 5",
+    videoSrc: "/macropad/Macro6-Loop.mp4",
   },
 ];
 
@@ -112,7 +115,7 @@ export default function ProjectsPage() {
           const content = (
             <>
               <div
-                className="project-card-image-wrap"
+                className={project.videoSrc ? "project-card-image-wrap preview-frame" : "project-card-image-wrap"}
                 style={project.imageAspectRatio ? { aspectRatio: project.imageAspectRatio, width: "100%" } : undefined}
               >
                 <Image
@@ -129,6 +132,16 @@ export default function ProjectsPage() {
                   fetchPriority={index === 0 ? "high" : "low"}
                   decoding="async"
                 />
+                {project.videoSrc && (
+                  <video
+                    src={project.videoSrc}
+                    muted
+                    loop
+                    playsInline
+                    preload="none"
+                    aria-hidden="true"
+                  />
+                )}
               </div>
 
               <div className="project-card-content">
@@ -145,6 +158,8 @@ export default function ProjectsPage() {
             <li key={project.title}>
               {!href ? (
                 <div className="project-card">{content}</div>
+              ) : project.videoSrc ? (
+                <PreviewLink href={href}>{content}</PreviewLink>
               ) : href.startsWith("/") ? (
                 <Link href={href} className="project-card">{content}</Link>
               ) : (

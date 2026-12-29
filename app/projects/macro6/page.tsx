@@ -1,3 +1,5 @@
+import Image from "next/image";
+import assembly from "@/public/macropad/Macro6-B1-Assembled.png";
 import board from "@/public/macro6.png";
 import schematic from "@/public/macro6-schematic.png";
 import { PcbProject } from "../pcb-project";
@@ -10,9 +12,15 @@ export default function Macro6Page() {
     <PcbProject
       title={title}
       summary="I designed Macro6 to put six trading shortcuts within reach of one hand. The top row is for buy, limit and sell orders, and the bottom row is for stop-limit, take-profit and cancel."
-      board={board}
+      board={assembly}
       schematic={schematic}
     >
+      <Image
+        src={board}
+        alt="Macro6 PCB with six switch footprints, rotary encoder and arm switch"
+        className="h-auto w-full rounded-xl"
+        sizes="(max-width: 720px) 100vw, 656px"
+      />
       <p>
         Each hot-swappable key connects to its own input on the STM32F072.
         A rotary encoder lets me adjust values and press to confirm. A separate
