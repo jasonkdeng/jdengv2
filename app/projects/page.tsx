@@ -1,11 +1,13 @@
+import Link from "next/link";
 import Image from "next/image";
 
 type ProjectCard = {
   title: string;
   description: string;
-  year: string;
+  year?: string;
   imageSrc: string;
   imageAlt: string;
+  imageAspectRatio?: string;
   href?: string;
 };
 
@@ -64,6 +66,22 @@ const projects: ProjectCard[] = [
     imageSrc: "/Industry4.png",
     imageAlt: "The Question of Congestion Preview",
   },
+  {
+    title: "LDO Regulator PCB",
+    href: "/projects/ldo-regulator",
+    description: "A circuit board for low-dropout voltage regulation.",
+    imageSrc: "/ldo-converter.png",
+    imageAlt: "Angled view of the low-dropout regulator board",
+    imageAspectRatio: "919 / 515",
+  },
+  {
+    title: "Buck Converter PCB",
+    href: "/projects/buck-converter",
+    description: "A circuit board for stepping down DC voltage.",
+    imageSrc: "/buck-converter.png",
+    imageAlt: "Top view of the buck converter board",
+    imageAspectRatio: "1069 / 610",
+  },
 ];
 
 export default function ProjectsPage() {
@@ -82,70 +100,53 @@ export default function ProjectsPage() {
         .
       </p>
       <ul className="project-grid" role="list">
-        {projects.map((project, index) => (
-          <li key={project.title}>
-            {project.href ? (
-              <a
-                className="project-card"
-                href={project.href}
-                target="_blank"
-                rel="noopener noreferrer"
+        {projects.map((project, index) => {
+          const content = (
+            <>
+              <div
+                className="project-card-image-wrap"
+                style={project.imageAspectRatio ? { aspectRatio: project.imageAspectRatio, width: "100%" } : undefined}
               >
-                <div className="project-card-image-wrap">
-                  <Image
-                    src={project.imageSrc}
-                    alt={project.imageAlt}
-                    fill
-                    className="project-card-image"
-                    quality={82}
-                    sizes="(max-width: 640px) calc(100vw - 3rem), 656px"
-                    placeholder="blur"
-                    blurDataURL={shimmerDataUrl}
-                    loading={index === 0 ? "eager" : "lazy"}
-                    priority={index === 0}
-                    fetchPriority={index === 0 ? "high" : "low"}
-                    decoding="async"
-                  />
-                </div>
-
-                <div className="project-card-content">
-                  <div className="project-card-meta-row">
-                    <h2 className="project-card-title">{project.title}</h2>
-                    <span className="project-card-year">{project.year}</span>
-                  </div>
-                  <p className="project-card-description">{project.description}</p>
-                </div>
-              </a>
-            ) : (
-              <div className="project-card">
-                <div className="project-card-image-wrap">
-                  <Image
-                    src={project.imageSrc}
-                    alt={project.imageAlt}
-                    fill
-                    className="project-card-image"
-                    quality={82}
-                    sizes="(max-width: 640px) calc(100vw - 3rem), 656px"
-                    placeholder="blur"
-                    blurDataURL={shimmerDataUrl}
-                    loading={index === 0 ? "eager" : "lazy"}
-                    priority={index === 0}
-                    fetchPriority={index === 0 ? "high" : "low"}
-                    decoding="async"
-                  />
-                </div>
-
-                <div className="project-card-content">
-                  <div className="project-card-meta-row">
-                    <h2 className="project-card-title">{project.title}</h2>
-                    <span className="project-card-year">{project.year}</span>
-                  </div>
-                  <p className="project-card-description">{project.description}</p>
-                </div>
+                <Image
+                  src={project.imageSrc}
+                  alt={project.imageAlt}
+                  fill
+                  className="project-card-image"
+                  quality={82}
+                  sizes="(max-width: 640px) calc(100vw - 3rem), 656px"
+                  placeholder="blur"
+                  blurDataURL={shimmerDataUrl}
+                  loading={index === 0 ? "eager" : "lazy"}
+                  priority={index === 0}
+                  fetchPriority={index === 0 ? "high" : "low"}
+                  decoding="async"
+                />
               </div>
-            )}
-          </li>
-        ))}
+
+              <div className="project-card-content">
+                <div className="project-card-meta-row">
+                  <h2 className="project-card-title">{project.title}</h2>
+                  {project.year && <span className="project-card-year">{project.year}</span>}
+                </div>
+                <p className="project-card-description">{project.description}</p>
+              </div>
+            </>
+          );
+          const { href } = project;
+          return (
+            <li key={project.title}>
+              {!href ? (
+                <div className="project-card">{content}</div>
+              ) : href.startsWith("/") ? (
+                <Link href={href} className="project-card">{content}</Link>
+              ) : (
+                <a className="project-card" href={href} target="_blank" rel="noopener noreferrer">
+                  {content}
+                </a>
+              )}
+            </li>
+          );
+        })}
       </ul>
     </section>
   );
