@@ -82,6 +82,14 @@ const projects: ProjectCard[] = [
     imageAlt: "Top view of the buck converter board",
     imageAspectRatio: "1069 / 610",
   },
+  {
+    title: "Macro6 Trading Macropad PCB",
+    href: "/projects/macro6",
+    description: "A six-key USB macropad for trading shortcuts and order entry.",
+    imageSrc: "/macro6.png",
+    imageAlt: "Macro6 PCB with six switch footprints, a rotary encoder and an arm switch",
+    imageAspectRatio: "2000 / 1140",
+  },
 ];
 
 export default function ProjectsPage() {
