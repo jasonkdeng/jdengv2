@@ -83,7 +83,6 @@ body > div:has(.gallery) {
 .project-visual {
   position: relative;
   isolation: isolate;
-  container-type: inline-size;
 }
 
 .project-visual > * {
@@ -100,10 +99,10 @@ body > div:has(.gallery) {
   transition: opacity 550ms ease;
 }
 
-@property --veil {
-  syntax: "<number>";
+@property --reveal-radius {
+  syntax: "<percentage>";
   inherits: false;
-  initial-value: 1;
+  initial-value: -42%;
 }
 
 /* Filter the visible frame itself, so even the moving layers stay registered. */
@@ -115,15 +114,18 @@ body > div:has(.gallery) {
     pointer-events: none;
     backdrop-filter: grayscale(1) brightness(.78) contrast(.95);
     background: rgb(48 67 60 / 12%);
-    mask-image: radial-gradient(circle clamp(140px, 53cqw, 340px) at var(--x, 50%) var(--y, 50%),
-      rgb(0 0 0 / var(--veil)) 12%,
-      rgb(0 0 0 / calc(.14 + .86 * var(--veil))) 35%,
-      rgb(0 0 0 / calc(.86 + .14 * var(--veil))) 80%, black);
-    transition: --veil 520ms ease, opacity 400ms ease;
+    /* The entire feather starts inside the origin and ends beyond the last corner. */
+    mask-image: radial-gradient(circle farthest-corner at var(--x, 50%) var(--y, 50%),
+      transparent var(--reveal-radius),
+      rgb(0 0 0 / .12) calc(var(--reveal-radius) + 10%),
+      rgb(0 0 0 / .88) calc(var(--reveal-radius) + 32%),
+      black calc(var(--reveal-radius) + 42%));
+    transition: --reveal-radius 900ms cubic-bezier(.42, 0, .25, 1), opacity 400ms ease;
   }
 
   .project-visual[data-inspecting]::after {
-    --veil: 0;
+    --reveal-radius: 100%;
+    transition-duration: 1150ms, 400ms;
   }
 
   .project-visual[data-inspecting] video.ready {
