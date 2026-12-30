@@ -83,6 +83,7 @@ body > div:has(.gallery) {
 .project-visual {
   position: relative;
   isolation: isolate;
+  overflow: clip;
 }
 
 .project-visual > * {
@@ -110,12 +111,13 @@ body > div:has(.gallery) {
   .project-visual::after {
     content: "";
     position: absolute;
-    inset: 0;
+    /* Cover fractional pixels where the image and filter round differently. */
+    inset: -2px;
     pointer-events: none;
     backdrop-filter: grayscale(1) brightness(.78) contrast(.95);
     background: rgb(48 67 60 / 12%);
     /* The entire feather starts inside the origin and ends beyond the last corner. */
-    mask-image: radial-gradient(circle farthest-corner at var(--x, 50%) var(--y, 50%),
+    mask-image: radial-gradient(circle farthest-corner at calc(var(--x, 50%) + 2px) calc(var(--y, 50%) + 2px),
       transparent var(--reveal-radius),
       rgb(0 0 0 / .12) calc(var(--reveal-radius) + 10%),
       rgb(0 0 0 / .88) calc(var(--reveal-radius) + 32%),
